@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: pocket-kitchen
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    autoDeployTrigger: commit
+    healthCheckPath: /
+

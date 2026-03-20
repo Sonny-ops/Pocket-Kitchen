@@ -6,6 +6,7 @@ const WebSocket = require("ws");
 
 const { WebSocketServer } = WebSocket;
 
+const HOST = process.env.HOST || "0.0.0.0";
 const PORT = Number(process.env.PORT || 3000);
 const TICK_RATE = 20;
 const TICK_MS = Math.floor(1000 / TICK_RATE);
@@ -537,6 +538,7 @@ setInterval(() => {
   }
 }, TICK_MS);
 
-server.listen(PORT, () => {
+server.listen(PORT, HOST, () => {
   console.log(`Pocket Kitchen listening on http://localhost:${PORT}`);
 });
+

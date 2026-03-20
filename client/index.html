@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Pocket Kitchen</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="room-controls">
+        <div class="room-actions">
+          <button id="createBtn" class="primary">Create Room</button>
+          <input id="roomInput" type="text" maxlength="4" placeholder="ABCD" autocomplete="off" />
+          <button id="joinBtn" class="secondary">Join</button>
+        </div>
+        <p id="statusText" class="status">Connecting...</p>
+      </section>
+
+      <section class="hud">
+        <div><span class="label">Room</span> <span id="roomCode">-</span></div>
+        <div><span class="label">Score</span> <span id="score">0</span></div>
+        <div><span class="label">Missed</span> <span id="missed">0</span></div>
+        <div><span class="label">Holding</span> <span id="heldItem">None</span></div>
+      </section>
+
+      <section class="game-panel">
+        <canvas id="gameCanvas" width="360" height="225"></canvas>
+      </section>
+
+      <section class="orders-panel">
+        <h2>Orders</h2>
+        <ul id="ordersList"></ul>
+      </section>
+
+      <section class="controls">
+        <div class="dpad" aria-label="Movement controls">
+          <button class="dpad-btn up" data-dir="up" aria-label="Move up">?</button>
+          <button class="dpad-btn left" data-dir="left" aria-label="Move left">?</button>
+          <button class="dpad-btn right" data-dir="right" aria-label="Move right">?</button>
+          <button class="dpad-btn down" data-dir="down" aria-label="Move down">?</button>
+        </div>
+        <button id="actionBtn" class="action-btn" aria-label="Interact">Action</button>
+      </section>
+
+      <p class="hint">Desktop test: use WASD/arrow keys and Space.</p>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

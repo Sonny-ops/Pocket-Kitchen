@@ -1,0 +1,20 @@
+{
+  "name": "pocket-kitchen",
+  "version": "1.0.0",
+  "description": "Lightweight 2-player co-op cooking game for mobile browsers.",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "keywords": [
+    "multiplayer",
+    "websocket",
+    "mobile-game"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

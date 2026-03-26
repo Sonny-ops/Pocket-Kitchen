@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
+    />
+    <title>Pocket Kitchen</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hud">
+        <div class="hud-item">
+          <span>Timer</span>
+          <strong id="timerValue">02:00</strong>
+        </div>
+        <div class="hud-item">
+          <span>Score</span>
+          <strong id="scoreValue">0</strong>
+        </div>
+        <div class="hud-item">
+          <span>Missed</span>
+          <strong id="missedValue">0</strong>
+        </div>
+        <div class="hud-item">
+          <span>Holding</span>
+          <strong id="holdingValue">Empty</strong>
+        </div>
+      </header>
+
+      <section class="orders-panel">
+        <div class="orders-header">
+          <h1>Pocket Kitchen</h1>
+          <p id="phaseBadge">Menu</p>
+        </div>
+        <p class="orders-subtitle">Counter A and Counter B</p>
+        <div id="ticketsList" class="tickets-list"></div>
+      </section>
+
+      <section class="playfield-shell">
+        <canvas id="gameCanvas" aria-label="Pocket Kitchen playfield"></canvas>
+        <div id="phaseOverlay" class="phase-overlay">
+          <h2 id="phaseTitle">Pocket Kitchen</h2>
+          <p id="phaseSubtitle">Plate dishes and serve live customers.</p>
+          <button id="phaseButton" class="phase-button">Start Shift</button>
+        </div>
+      </section>
+
+      <section class="controls">
+        <div class="dpad">
+          <button id="btnUp" class="control-btn up">Up</button>
+          <button id="btnLeft" class="control-btn left">Left</button>
+          <button id="btnRight" class="control-btn right">Right</button>
+          <button id="btnDown" class="control-btn down">Down</button>
+        </div>
+        <button id="btnInteract" class="interact-btn">Interact</button>
+      </section>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

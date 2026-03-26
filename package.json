@@ -1,0 +1,19 @@
+{
+  "name": "pocket-kitchen",
+  "version": "1.1.0",
+  "description": "Local-first single-player Pocket Kitchen MVP for mobile browsers.",
+  "type": "module",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "keywords": [
+    "mobile-game",
+    "javascript",
+    "canvas"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {}
+}

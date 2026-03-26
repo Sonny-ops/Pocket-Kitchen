@@ -1,0 +1,294 @@
+:root {
+  --bg-1: #f6dfbd;
+  --bg-2: #f0c58e;
+  --panel: rgba(255, 250, 240, 0.88);
+  --panel-strong: rgba(255, 248, 235, 0.96);
+  --ink: #2f261f;
+  --accent: #be4b2f;
+  --accent-dark: #97351f;
+  --olive: #6f8f2d;
+  --shadow: 0 16px 42px rgba(86, 49, 23, 0.2);
+  --radius: 20px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(circle at 20% 0%, rgba(255, 255, 255, 0.42), transparent 40%),
+    linear-gradient(180deg, var(--bg-2) 0%, var(--bg-1) 52%, #f0d6af 100%);
+  color: var(--ink);
+  font-family: "Trebuchet MS", "Avenir Next", sans-serif;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+}
+
+button {
+  font: inherit;
+}
+
+.app-shell {
+  margin: 0 auto;
+  max-width: 1100px;
+  min-height: 100vh;
+  padding: 14px 14px calc(20px + env(safe-area-inset-bottom));
+  display: grid;
+  gap: 12px;
+  grid-template-rows: auto auto 1fr auto;
+}
+
+.hud,
+.orders-panel,
+.playfield-shell,
+.control-btn,
+.interact-btn {
+  background: var(--panel);
+  border: 1px solid rgba(120, 70, 37, 0.15);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+.hud {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  padding: 10px;
+}
+
+.hud-item {
+  background: var(--panel-strong);
+  border-radius: 14px;
+  padding: 8px 10px;
+  display: grid;
+  gap: 4px;
+}
+
+.hud-item span {
+  font-size: 0.74rem;
+  font-weight: 700;
+  opacity: 0.72;
+  text-transform: uppercase;
+}
+
+.hud-item strong {
+  font-size: 1.12rem;
+}
+
+.orders-panel {
+  padding: 10px 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.orders-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.orders-header h1 {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.5rem, 4vw, 2.1rem);
+}
+
+.orders-subtitle {
+  margin: 0;
+  opacity: 0.72;
+  font-size: 0.86rem;
+}
+
+#phaseBadge {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.tickets-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ticket {
+  border-radius: 14px;
+  background: var(--panel-strong);
+  padding: 8px;
+  display: grid;
+  gap: 6px;
+}
+
+.ticket-name {
+  font-size: 0.84rem;
+  font-weight: 800;
+}
+
+.ticket-time {
+  font-size: 0.78rem;
+  opacity: 0.78;
+}
+
+.ticket-track {
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(120, 70, 37, 0.15);
+  overflow: hidden;
+}
+
+.ticket-fill {
+  height: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, #5ab16a 0%, #e4a327 75%, #d95d45 100%);
+}
+
+.playfield-shell {
+  position: relative;
+  overflow: hidden;
+  padding: 10px;
+}
+
+#gameCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #fff2de 0%, #efcf9e 100%);
+  touch-action: none;
+}
+
+.phase-overlay {
+  position: absolute;
+  inset: 24px;
+  border-radius: 16px;
+  background: rgba(35, 26, 18, 0.72);
+  color: #fff7e8;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 10px;
+  text-align: center;
+  padding: 20px;
+}
+
+.phase-overlay.hidden {
+  display: none;
+}
+
+.phase-overlay h2 {
+  margin: 0;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.phase-overlay p {
+  margin: 0;
+  opacity: 0.9;
+}
+
+.phase-button {
+  min-height: 52px;
+  min-width: 180px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #de6546 0%, var(--accent) 100%);
+  color: #fff7e8;
+  font-weight: 800;
+}
+
+.phase-button.hidden {
+  display: none;
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 14px;
+}
+
+.dpad {
+  display: grid;
+  gap: 10px;
+  grid-template-areas:
+    ". up ."
+    "left . right"
+    ". down .";
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  aspect-ratio: 1;
+}
+
+.control-btn,
+.interact-btn {
+  border: 0;
+  color: #fff6e7;
+  font-weight: 800;
+  touch-action: none;
+}
+
+.control-btn {
+  background: linear-gradient(180deg, #554335 0%, #2f261f 100%);
+}
+
+.control-btn.up {
+  grid-area: up;
+}
+
+.control-btn.left {
+  grid-area: left;
+}
+
+.control-btn.right {
+  grid-area: right;
+}
+
+.control-btn.down {
+  grid-area: down;
+}
+
+.interact-btn {
+  min-height: 220px;
+  font-size: 1.2rem;
+  background: linear-gradient(180deg, #7da637 0%, var(--olive) 100%);
+}
+
+.interact-btn.cancel-mode {
+  background: linear-gradient(180deg, #d87053 0%, #b5482d 100%);
+}
+
+.control-btn.active,
+.interact-btn.active {
+  transform: translateY(2px) scale(0.98);
+}
+
+@media (max-width: 900px) {
+  .app-shell {
+    max-width: 900px;
+  }
+}
+
+@media (max-width: 760px) {
+  .hud {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .controls {
+    grid-template-columns: 170px minmax(0, 1fr);
+  }
+
+  .interact-btn {
+    min-height: 170px;
+  }
+}
